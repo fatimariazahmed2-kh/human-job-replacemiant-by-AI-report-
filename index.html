@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & The Global Labour Market | Mehak Fatima Riaz Ahmed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --bg: #0a0b14; --bg2: #0d0f1e; --surface: #111325;
+            --border: rgba(100,120,200,0.18); --neon-blue: #00f0ff; --neon-cyan: #00ffd8;
+            --text: #e2e8f0; --muted: #7c8ba8; --white: #ffffff;
+        }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+        body::before { content:''; position:fixed; inset:0; background:linear-gradient(rgba(79,127,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(79,127,255,0.03) 1px,transparent 1px); background-size:70px 70px; pointer-events:none; z-index:0; }
+
+        #titlePage { position:relative; min-height:100vh; display:flex; flex-direction:column; overflow:hidden; z-index:1; }
+        .hero-bg-fallback { position:absolute; inset:0; background:linear-gradient(135deg,#0a0b14 0%,#0f1229 40%,#1a1040 70%,#0f0a1e 100%); z-index:-2; }
+        .hero-grid-overlay { position:absolute; inset:0; background-image:radial-gradient(rgba(0,240,255,0.04) 1px,transparent 0),radial-gradient(rgba(0,255,216,0.04) 1px,transparent 0); background-size:30px 30px; background-position:0 0,15px 15px; z-index:-1; pointer-events:none; }
+        .scan-line { position:absolute; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent 0%,rgba(0,240,255,0.4) 50%,transparent 100%); animation:scan 8s linear infinite; pointer-events:none; z-index:2; }
+        @keyframes scan { 0%{top:0} 100%{top:100%} }
+        .hero-grid-container { display:grid; grid-template-columns:1fr; min-height:100vh; position:relative; z-index:3; padding:40px; }
+        @media(min-width:1024px){ .hero-grid-container { grid-template-columns:1.1fr 0.9fr; align-items:center; } }
+        .hero-content { display:flex; flex-direction:column; justify-content:center; max-width:720px; padding:20px; }
+        .hero-label { display:inline-flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:0.68rem; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:var(--neon-cyan); margin-bottom:24px; }
+        .hero-label .dot { width:6px; height:6px; background:var(--neon-cyan); border-radius:50%; animation:dotPulse 2s ease-in-out infinite; }
+        @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 8px var(--neon-cyan);}50%{opacity:0.4;transform:scale(0.6);box-shadow:none;} }
+        .hero-title { font-family:'Orbitron',monospace; font-weight:950; line-height:1.05; margin-bottom:20px; }
+        .hero-title .t1 { display:block; font-size:clamp(2.6rem,5vw,4.8rem); color:var(--white); letter-spacing:-1px; }
+        .hero-title .t2 { display:block; font-size:clamp(0.95rem,2vw,1.6rem); color:var(--neon-blue); letter-spacing:6px; font-weight:400; margin-top:6px; text-transform:uppercase; }
+        .hero-title .t3 { display:block; font-size:clamp(1.3rem,2.8vw,2.4rem); color:var(--text); letter-spacing:2px; font-weight:600; margin-top:4px; }
+        .hero-sub { font-family:'Space Grotesk',sans-serif; font-size:0.8rem; letter-spacing:3px; color:var(--muted); margin-bottom:30px; text-transform:uppercase; }
+        .hero-divider { width:80px; height:2px; background:linear-gradient(90deg,var(--neon-blue),var(--neon-cyan)); margin-bottom:24px; box-shadow:0 0 10px rgba(0,240,255,0.5); }
+        .abstract-box { max-width:600px; border-left:2px solid var(--neon-cyan); padding:16px 20px; background:rgba(15,18,40,0.6); backdrop-filter:blur(12px); margin-bottom:28px; }
+        .abstract-box .ab-label { font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:4px; color:var(--neon-cyan); text-transform:uppercase; margin-bottom:8px; font-weight:500; }
+        .abstract-box p { font-size:0.85rem; line-height:1.75; color:rgba(226,232,240,0.75); font-weight:300; text-align:justify; }
+        .author-block { display:flex; flex-direction:column; gap:4px; }
+        .author-block .a-name { font-family:'Orbitron',monospace; font-size:0.85rem; font-weight:600; color:var(--white); letter-spacing:1px; }
+        .author-block .a-meta { font-family:'Space Grotesk',sans-serif; font-size:0.75rem; color:var(--muted); letter-spacing:1px; }
+        .portal-column-wrapper { display:flex; justify-content:center; align-items:center; position:relative; padding:20px; }
+        .portal-platform { position:relative; width:320px; height:320px; perspective:1000px; }
+        .cyber-ring { position:absolute; top:55%; left:50%; transform:translate(-50%,-50%) rotateX(75deg); width:280px; height:280px; border-radius:50%; border:4px dashed var(--neon-blue); box-shadow:0 0 30px rgba(0,240,255,0.6),inset 0 0 30px rgba(0,240,255,0.4); animation:rotateRing 15s linear infinite; }
+        .cyber-ring-inner { position:absolute; top:55%; left:50%; transform:translate(-50%,-50%) rotateX(75deg); width:200px; height:200px; border-radius:50%; border:2px solid var(--neon-cyan); animation:rotateRingRev 8s linear infinite; }
+        .hologram-flare { position:absolute; bottom:25px; left:50%; transform:translateX(-50%); width:200px; height:200px; background:radial-gradient(circle,rgba(0,240,255,0.25) 0%,rgba(0,240,255,0) 70%); border-radius:50%; filter:blur(5px); animation:pulseFlare 2s ease-in-out infinite alternate; }
+        .ai-core-text { position:absolute; top:32%; left:50%; transform:translateX(-50%); font-size:8rem; font-weight:900; color:#ffffff; animation:floatText 4s ease-in-out infinite,textFlicker 2.5s infinite alternate; letter-spacing:-6px; }
+        @keyframes rotateRing{0%{transform:translate(-50%,-50%) rotateX(75deg) rotate(0deg);}100%{transform:translate(-50%,-50%) rotateX(75deg) rotate(360deg);}}
+        @keyframes rotateRingRev{0%{transform:translate(-50%,-50%) rotateX(75deg) rotate(360deg);}100%{transform:translate(-50%,-50%) rotateX(75deg) rotate(0deg);}}
+        @keyframes floatText{0%{transform:translate(-50%,0px);}50%{transform:translate(-50%,-15px);}100%{transform:translate(-50%,0px);}}
+        @keyframes pulseFlare{0%{transform:translateX(-50%) scale(0.95);opacity:0.5;}100%{transform:translateX(-50%) scale(1.1);opacity:0.9;}}
+        @keyframes textFlicker{0%,19%,21%,23%,25%,54%,56%,100%{text-shadow:0 0 10px rgba(0,240,255,0.9),0 0 20px rgba(0,240,255,0.6);opacity:1;}20%,24%,55%{text-shadow:none;opacity:0.65;}}
+        .corner{position:absolute;width:30px;height:30px;pointer-events:none;z-index:3;}
+        .c-tl{top:20px;left:20px;border-top:1px solid var(--neon-blue);border-left:1px solid var(--neon-blue);}
+        .c-tr{top:20px;right:20px;border-top:1px solid var(--border);border-right:1px solid var(--border);}
+        .c-bl{bottom:20px;left:20px;border-bottom:1px solid var(--border);border-left:1px solid var(--border);}
+        .c-br{bottom:20px;right:20px;border-bottom:1px solid var(--neon-cyan);border-right:1px solid var(--neon-cyan);}
+
+        .sections-wrapper { position:relative; z-index:1; background:var(--bg2); border-top:1px solid var(--border); padding:60px 40px 80px; }
+        .sec-heading { text-align:center; margin-bottom:40px; }
+        .sec-heading h2 { font-family:'Orbitron',monospace; font-size:1rem; font-weight:600; color:var(--white); letter-spacing:4px; text-transform:uppercase; margin-bottom:8px; }
+        .sec-heading p { font-size:0.8rem; color:var(--muted); letter-spacing:1px; }
+        .btn-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; max-width:1100px; margin:0 auto; }
+        .sec-btn { display:flex; align-items:center; gap:16px; padding:24px 28px; background:rgba(17,19,37,0.6); border:1px solid rgba(0,240,255,0.15); border-radius:6px; cursor:pointer; color:var(--text); text-align:left; transition:all 0.3s cubic-bezier(0.25,0.8,0.25,1); position:relative; overflow:hidden; }
+        .sec-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg,transparent,rgba(0,240,255,0.1),transparent);transition:all 0.5s ease-in-out;}
+        .sec-btn:hover::before{left:100%;}
+        .sec-btn:hover{background:rgba(17,19,37,0.95);border-color:var(--neon-cyan);box-shadow:0 0 15px rgba(0,255,216,0.25);transform:translateY(-2px);}
+        .sec-btn .btn-num{font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--neon-cyan);min-width:28px;letter-spacing:1px;font-weight:700;}
+        .sec-btn .btn-text{display:flex;flex-direction:column;gap:4px;}
+        .sec-btn .btn-title{font-family:'Space Grotesk',sans-serif;font-size:0.9rem;font-weight:600;color:var(--white);letter-spacing:1px;text-transform:uppercase;}
+        .sec-btn .btn-desc{font-size:0.72rem;color:var(--muted);font-weight:300;}
+        .sec-btn .btn-arrow{margin-left:auto;color:var(--muted);font-size:1.1rem;transition:transform 0.2s,color 0.2s;}
+        .sec-btn:hover .btn-arrow{transform:translateX(4px);color:var(--neon-cyan);}
+
+        /* MODAL */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,6,15,0.98);z-index:1000;overflow-y:auto;backdrop-filter:blur(12px);}
+        .modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;padding:40px 16px 60px;}
+        .modal-card{background:var(--surface);border:1px solid rgba(0,240,255,0.2);border-top:3px solid var(--neon-blue);border-radius:6px;box-shadow:0 0 30px rgba(0,240,255,0.15);width:100%;max-width:860px;display:flex;flex-direction:column;max-height:88vh;overflow:hidden;}
+
+        /* Modal header */
+        .modal-header{padding:20px 28px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;flex-shrink:0;}
+        .modal-header-left{display:flex;flex-direction:column;gap:4px;}
+        .modal-section-label{font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:4px;color:var(--neon-cyan);text-transform:uppercase;font-weight:500;}
+        .modal-title{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;color:var(--white);letter-spacing:1px;}
+        .modal-close-btn{font-family:'Space Grotesk',sans-serif;font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;background:transparent;border:1px solid rgba(255,80,80,0.4);color:rgba(255,120,120,0.8);cursor:pointer;transition:all 0.2s;border-radius:4px;white-space:nowrap;}
+        .modal-close-btn:hover{background:rgba(255,80,80,0.12);border-color:rgba(255,80,80,0.7);box-shadow:0 0 10px rgba(255,80,80,0.2);}
+
+        /* Modal scrollable body */
+        .modal-body-scroll{padding:24px 28px;overflow-y:auto;flex:1;}
+        .modal-body-scroll h3{font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--neon-blue);margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+        .modal-body-scroll h3:first-child{margin-top:0;}
+        .modal-body-scroll p{font-size:0.92rem;line-height:1.82;color:rgba(226,232,240,0.82);margin-bottom:16px;font-weight:300;text-align:justify;}
+        .modal-body-scroll ul{padding-left:0;margin-bottom:20px;list-style:none;}
+        .modal-body-scroll ul li{font-size:0.88rem;line-height:1.75;color:rgba(226,232,240,0.78);margin-bottom:10px;font-weight:300;padding-left:20px;position:relative;}
+        .modal-body-scroll ul li::before{content:'—';position:absolute;left:0;color:var(--neon-cyan);font-weight:400;}
+        .modal-body-scroll strong{color:var(--white);font-weight:500;}
+
+        /* Tables */
+        .table-container{width:100%;overflow-x:auto;margin:18px 0;border:1px solid var(--border);background:rgba(10,11,20,0.4);border-radius:4px;}
+        .cyber-table{width:100%;border-collapse:collapse;font-size:0.85rem;text-align:left;}
+        .cyber-table th{background:rgba(0,240,255,0.08);color:var(--neon-cyan);font-family:'Space Grotesk',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding:10px 14px;border-bottom:1px solid var(--border);}
+        .cyber-table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);color:rgba(226,232,240,0.9);}
+        .cyber-table tr:last-child td{border-bottom:none;}
+        .metric-highlight{font-family:'Orbitron',monospace;font-weight:600;color:var(--neon-blue);}
+
+        /* References */
+        .ref-entry{padding:14px 18px;border-left:2px solid var(--neon-blue);background:rgba(10,11,20,0.4);margin-bottom:12px;font-size:0.84rem;line-height:1.7;color:rgba(226,232,240,0.72);font-weight:300;border-radius:0 4px 4px 0;}
+        .ref-entry em{color:var(--muted);font-style:italic;}
+
+        /* FOOTER NAV — always at bottom of modal */
+        .modal-footer-nav{flex-shrink:0;padding:14px 28px 18px;border-top:1px solid var(--border);background:rgba(10,11,20,0.6);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+        .nav-btn{font-family:'Space Grotesk',sans-serif;font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;padding:8px 22px;background:transparent;border:1px solid rgba(0,240,255,0.25);color:var(--muted);cursor:pointer;transition:all 0.2s;border-radius:4px;min-width:90px;}
+        .nav-btn:hover:not(:disabled){border-color:var(--neon-cyan);color:var(--neon-cyan);background:rgba(0,240,255,0.07);box-shadow:0 0 10px rgba(0,255,216,0.15);}
+        .nav-btn:disabled{opacity:0.15;cursor:not-allowed;pointer-events:none;}
+        .nav-counter{font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--muted);text-align:center;letter-spacing:1px;}
+
+        @media(max-width:600px){
+            .hero-grid-container{padding:24px 16px;}
+            .modal-header,.modal-body-scroll,.modal-footer-nav{padding-left:16px;padding-right:16px;}
+            .sections-wrapper{padding:40px 16px 60px;}
+        }
+    </style>
+</head>
+<body>
+
+<div id="titlePage">
+    <div class="hero-bg-fallback"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="scan-line"></div>
+    <div class="hero-grid-container">
+        <div class="hero-content">
+            <div class="hero-label"><span class="dot"></span> Research Paper &nbsp;&middot;&nbsp; BSIT &nbsp;&middot;&nbsp; Al-Kauthar University &nbsp;&middot;&nbsp; 2026</div>
+            <div class="hero-title">
+                <span class="t1">ARTIFICIAL</span>
+                <span class="t2">Intelligence &amp;</span>
+                <span class="t3">The Global Labour Market</span>
+            </div>
+            <div class="hero-sub">Displacement &nbsp;&middot;&nbsp; Creation &nbsp;&middot;&nbsp; Transformation</div>
+            <div class="hero-divider"></div>
+            <div class="abstract-box">
+                <div class="ab-label">Abstract Outline</div>
+                <p>This research paper examines the structural transformation of the global labour market driven by Artificial Intelligence (AI) and the expansion of digital platform economies. Rather than framing the issue as a simple debate between job creation and job destruction, this study argues that AI is reshaping work through a complex interaction of technological design, institutional governance, corporate strategy, and regulatory capacity.</p>
+            </div>
+            <div class="author-block">
+                <span class="a-name">Mehak Fatima Riaz Ahmed</span>
+                <span class="a-meta">Bachelor of Science in Information Technology (BSIT)</span>
+                <span class="a-meta">Al-Kauthar University &nbsp;&middot;&nbsp; June 2026</span>
+            </div>
+        </div>
+        <div class="portal-column-wrapper">
+            <div class="portal-platform">
+                <div class="hologram-flare"></div>
+                <div class="cyber-ring"></div>
+                <div class="cyber-ring-inner"></div>
+                <div class="ai-core-text">AI</div>
+            </div>
+        </div>
+    </div>
+    <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+</div>
+
+<div class="sections-wrapper">
+    <div class="sec-heading">
+        <h2>Research Sections</h2>
+        <p>Select a section node below to initialize empirical details</p>
+    </div>
+    <div class="btn-grid">
+        <button class="sec-btn" onclick="openModal(0)"><span class="btn-num">01</span><span class="btn-text"><span class="btn-title">1. Abstract</span><span class="btn-desc">Executive analysis &amp; system parameters</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(1)"><span class="btn-num">02</span><span class="btn-text"><span class="btn-title">2. Introduction</span><span class="btn-desc">Context &amp; primary core question</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(2)"><span class="btn-num">03</span><span class="btn-text"><span class="btn-title">3. Literature Review</span><span class="btn-desc">Acemoglu, IMF, &amp; ILO analysis</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(3)"><span class="btn-num">04</span><span class="btn-text"><span class="btn-title">4. Methodology</span><span class="btn-desc">Qualitative secondary framework</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(4)"><span class="btn-num">05</span><span class="btn-text"><span class="btn-title">5. Results / Findings</span><span class="btn-desc">Structural matrix &amp; data tables</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(5)"><span class="btn-num">06</span><span class="btn-text"><span class="btn-title">6. Discussion</span><span class="btn-desc">System paradox &amp; automation trajectory</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(6)"><span class="btn-num">07</span><span class="btn-text"><span class="btn-title">7. Conclusion</span><span class="btn-desc">Consolidated structural breakdown</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(7)"><span class="btn-num">08</span><span class="btn-text"><span class="btn-title">8. Recommendations</span><span class="btn-desc">Temporal action layers (1&#x2013;15 Years)</span></span><span class="btn-arrow">&#x203A;</span></button>
+        <button class="sec-btn" onclick="openModal(8)"><span class="btn-num">09</span><span class="btn-text"><span class="btn-title">9. References</span><span class="btn-desc">Academic verification feeds</span></span><span class="btn-arrow">&#x203A;</span></button>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" id="modalCard">
+        <!-- HEADER -->
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span id="modalSectionLabel" class="modal-section-label">Section 01</span>
+                <span id="modalTitle" class="modal-title"></span>
+            </div>
+            <button class="modal-close-btn" onclick="closeModal()">&#x2715; Close</button>
+        </div>
+        <!-- SCROLLABLE BODY -->
+        <div class="modal-body-scroll" id="modalBody"></div>
+        <!-- FOOTER NAV — below all content -->
+        <div class="modal-footer-nav">
+            <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">&#x2190; Prev</button>
+            <span class="nav-counter" id="navCounter">1 / 9</span>
+            <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next &#x2192;</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const sections = [
+  {
+    num:'01', title:'1. Abstract',
+    body:`<p>This research paper examines the structural transformation of the global labour market driven by Artificial Intelligence (AI) and the expansion of digital platform economies. Rather than framing the issue as a simple debate between job creation and job destruction, this study argues that AI is reshaping work through a complex interaction of technological design, institutional governance, corporate strategy, and regulatory capacity. Using a qualitative secondary research approach, the paper synthesizes evidence from the International Monetary Fund (IMF), the International Labour Organization (ILO), and contemporary economic literature, including Acemoglu and Johnson's analysis of machinery and labour in the age of AI.</p>
+    <p>The findings show that AI exposure is uneven across regions. Advanced economies face higher exposure, but they also possess stronger digital infrastructure, capital reserves, and institutional capacity to shift workers toward human-AI complementarity. By contrast, emerging and low-income countries face lower immediate exposure but greater long-term vulnerability because of weaker infrastructure, skill gaps, and limited policy readiness. The study also finds that the growth of platform-based work contributes to wage volatility, insecurity, and weakened labour protections, creating what can be described as <strong>decent work deficits</strong>.</p>
+    <p>The paper concludes that AI is not an inevitable force producing either widespread destruction or universal prosperity. Its labour-market consequences depend on policy choices, corporate decisions, and educational reform. To ensure equitable outcomes, governments, institutions, and firms must prioritize human-centric technology design, labour protection, and curriculum modernization.</p>`
+  },
+  {
+    num:'02', title:'2. Introduction',
+    body:`<p>Artificial Intelligence has become one of the defining technologies of the twenty-first century. Across industries and countries, one major question continues to shape public debate: is AI replacing human jobs, creating new ones, or transforming the nature of work itself?</p>
+    <p>This paper examines that question in a global context. It focuses on how AI affects employment in advanced economies, emerging markets, and low-income countries, while also considering the rise of digital platforms and gig work. The purpose is not to treat AI as inherently good or bad, but to understand how its impact depends on the social and economic environment in which it is deployed.</p>
+    <p>This issue is important because governments, universities, employers, and workers are already making decisions based on assumptions about AI's future effects. A careful, evidence-based analysis is therefore necessary. This paper begins with an open question and examines the evidence from multiple perspectives before reaching a conclusion.</p>
+    <p>The central argument of this study is that the labour-market effects of AI are neither universal nor predetermined. They are shaped by three intersecting forces: the direction of technological design (substitutive versus complementary), the institutional readiness of different national economies, and the regulatory frameworks governing non-standard digital work. Understanding these forces is essential for any policy or educational response to the AI transition.</p>`
+  },
+  {
+    num:'03', title:'3. Literature Review',
+    body:`<h3>3.1 Machinery and Labour in the Age of AI</h3>
+    <p>Acemoglu and Johnson (2024) argue that the relationship between machinery and labour has always been shaped by the type of technology adopted, not by technology alone. Their work revisits the historical debate associated with David Ricardo and E.P. Thompson to show that automation can raise productivity without necessarily improving worker welfare.</p>
+    <p>A major insight from their analysis is that technological progress does not automatically lead to broad wage growth. In the historical textile sector, productivity increased, but real wages for many workers did not rise proportionately, and working conditions often became harsher. This historical pattern is directly relevant to AI because modern automation can increase efficiency while also reducing bargaining power and job quality.</p>
+    <p>Their central argument is that the outcome of technological change depends on the <strong>direction of innovation</strong>. If firms design AI primarily to replace workers, the result is likely to be displacement and inequality. If AI is designed to complement human labour, it can support productivity growth and improve work quality. The core finding is that technology outcomes are a deliberate choice, not an inevitable economic law.</p>
+    <h3>3.2 Global Economic Impacts and AI Exposure</h3>
+    <p>The IMF reports that almost 40 percent of global employment is exposed to AI, with exposure varying significantly by income group and region (Cazzaniga et al., 2024). Advanced economies face around 60 percent exposure, while emerging markets and low-income countries face around 40 percent and 26 percent respectively. The IMF also notes that roughly half of the exposed jobs in advanced economies may benefit from AI integration rather than be displaced by it.</p>
+    <p>This creates an important paradox. Higher exposure does not automatically mean greater harm, because advanced economies also possess stronger institutions, better digital systems, and more policy capacity to adapt. In weaker economies, lower exposure may reflect underdevelopment rather than safety. These countries may be less exposed simply because large parts of their labour market are still outside advanced digital systems.</p>
+    <p>The IMF therefore demonstrates that the labour-market effects of AI are not evenly distributed. Policy strength, education, digital readiness, and social protection all influence whether AI leads to complementarity or exclusion.</p>
+    <h3>3.3 Non-Standard Employment and the Platform Economy</h3>
+    <p>The ILO's World Employment and Social Outlook: Trends 2024 highlights continuing labour-market fragility, persistent inequality, and the spread of precarious forms of employment (ILO, 2024). Although labour markets have shown resilience, the report warns that informality, insecure work, and weak protections remain major global issues.</p>
+    <p>The rise of digital platforms has created new forms of work that often lack traditional labour rights. Many gig workers face unstable incomes, algorithmic control, and limited access to social safety nets. While platforms present themselves as flexible and innovative, the ILO's broader analysis suggests that they frequently produce <strong>decent work deficits</strong> rather than secure employment.</p>
+    <p>Another major issue identified in the literature is the mismatch between education systems and labour-market demand. Many institutions continue to teach skills that are no longer aligned with fast-changing digital sectors. This curriculum lag&#x2014;estimated at two to four years in many contexts&#x2014;weakens employability and limits workers' ability to benefit from technological change.</p>`
+  },
+  {
+    num:'04', title:'4. Methodology',
+    body:`<p>This research uses a <strong>qualitative secondary research design</strong>. It is based on a thematic synthesis of peer-reviewed literature, institutional reports, and economic analysis related to AI, labour markets, and digital work. The study focuses on three main sources: Acemoglu and Johnson's historical analysis of machinery and labour, the IMF's global AI exposure framework, and the ILO's World Employment and Social Outlook report for 2024.</p>
+    <p>The research adopts a <strong>comparative interpretive method</strong>. It examines how AI affects labour markets across different economic contexts&#x2014;advanced, emerging, and low-income&#x2014;and identifies patterns of displacement, complementarity, and precarious work. The analysis is organized around three conceptual pillars: the historical evolution of machinery and labour, global economic exposure to AI, and the structural transformation of work through the platform economy.</p>
+    <p>Source material was selected from English-language publications with global or regional macroeconomic scope, published between 2024 and 2026. Selection criteria prioritized institutional credibility, methodological transparency, and relevance to the research questions.</p>
+    <p>The study is limited to secondary aggregated data and does not include primary fieldwork. As a result, the findings are best understood as a broad macro-level interpretation rather than a localized labour survey. Geographic reporting biases present in the underlying institutional datasets cannot be fully eliminated and should be considered when interpreting the results.</p>`
+  },
+  {
+    num:'05', title:'5. Results / Findings',
+    body:`<h3>5.1 Global AI Exposure and Preparedness Matrix</h3>
+    <p>The following matrix presents a structured comparison of AI exposure, displacement risk, complementarity potential, and institutional readiness across three economic categories, drawn from IMF data (Cazzaniga et al., 2024):</p>
+    <div class="table-container">
+      <table class="cyber-table">
+        <thead><tr><th>Economy Type</th><th>AI Exposure Rate</th><th>Substitution Risk</th><th>Complementarity Potential</th><th>Institutional Readiness</th></tr></thead>
+        <tbody>
+          <tr><td>Advanced Economies</td><td class="metric-highlight">~60%</td><td>~30% (High)</td><td>~30% (High)</td><td>High</td></tr>
+          <tr><td>Emerging Markets</td><td class="metric-highlight">~40%</td><td>~20% (Moderate)</td><td>~20% (Moderate)</td><td>Moderate</td></tr>
+          <tr><td>Low-Income Countries</td><td class="metric-highlight">~26%</td><td>Low (Indirect)</td><td>Extremely Low</td><td>Critically Low</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The data reveals a critical pattern: advanced economies face the highest AI exposure rate at approximately 60 percent, driven largely by cognitive-intensive, administrative, and white-collar professions. However, these same economies possess the infrastructure, capital, and institutional readiness to manage workforce transitions effectively. Emerging markets show moderate exposure and mixed preparedness. Low-income countries show the lowest exposure, but this reflects structural underdevelopment rather than genuine resilience&#x2014;their capacity to absorb AI-driven productivity gains is extremely limited.</p>
+    <h3>5.2 Structural Metrics of the Platform Economy</h3>
+    <p>The following table illustrates the structural shift toward non-standard employment by comparing work types across key labour-market dimensions, drawn from ILO findings (ILO, 2024):</p>
+    <div class="table-container">
+      <table class="cyber-table">
+        <thead><tr><th>Work Type</th><th>Job Stability</th><th>Wage Volatility</th><th>Social Safety Net Access</th></tr></thead>
+        <tbody>
+          <tr><td>Traditional Employment</td><td>Secure</td><td>Low / Controlled</td><td>Legally Guaranteed</td></tr>
+          <tr><td>Platform / Gig Work</td><td>Non-existent</td><td>Highly Unstable</td><td>Near-Total Deficit</td></tr>
+          <tr><td>Academic&#x2013;Industry Gap</td><td>N/A</td><td>N/A</td><td>2&#x2013;4 Year Curriculum Lag</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The data shows that platform and gig workers face a near-total absence of the job stability, income security, and social protection that traditional employment provides. The academic-industry curriculum lag of two to four years represents a systemic barrier that limits workers' ability to adapt to and benefit from technological change. Together, these structural deficits create conditions in which technological disruption falls most heavily on the least protected segments of the global labour force.</p>`
+  },
+  {
+    num:'06', title:'6. Discussion',
+    body:`<h3>6.1 The Developmental Readiness Paradox</h3>
+    <p>One of the main arguments of this paper is that AI exposure and AI vulnerability are not the same thing. Advanced economies may face the highest exposure at approximately 60 percent, but they also have the strongest capacity to absorb labour shocks and create complementary roles. This makes them considerably more resilient than their exposure rate alone would suggest.</p>
+    <p>Emerging and low-income countries face a fundamentally different challenge. Their lower exposure does not necessarily mean lower risk, because many of these economies lack the institutional readiness to convert AI into broad-based growth. The real divide is therefore not only between high- and low-exposure countries, but between <strong>structurally prepared and structurally unprepared systems</strong>. Without proactive investment in digital infrastructure and policy capacity, developing nations risk being left behind as the productivity dividends of AI concentrate in already-advanced economies.</p>
+    <h3>6.2 Flexibility, Algorithmic Control, and Historical Parallels</h3>
+    <p>The rise of platform work reveals a deeper contradiction in the digital economy. On the surface, gig work appears flexible and modern. In practice, however, it often increases insecurity, weakens legal protection, and transfers economic risk from firms to individual workers.</p>
+    <p>This pattern finds a striking historical parallel in Acemoglu and Johnson's analysis of the early industrial revolution, where power looms increased productivity while handloom weavers' real wages fell by 50 to 75 percent. In the digital era, algorithmic surveillance replaces factory discipline as the primary mechanism of worker control. Just as nineteenth-century industrialization dismantled the independent artisan class, platform algorithms manipulate piece-rate compensation models and behavioral tracking to strip workers of income security and autonomy. Technology is not eliminating informal labour; in many cases, it is importing informal, unprotected labour structures directly into advanced economies through regulatory ambiguity.</p>
+    <h3>6.3 Technology Choice and Policy Direction</h3>
+    <p>The most important conclusion of this study is that AI does not determine labour outcomes on its own. The direction of change depends on policy, regulation, education, and corporate design choices. If AI is developed mainly for cost-cutting and workforce substitution, then displacement and inequality are likely to grow. If it is developed to complement human capabilities, it can support productivity and improve employment quality.</p>
+    <p>This means the labour-market future of AI is a <strong>governance issue as much as a technological one</strong>. Landmark policy responses&#x2014;such as the Republic of Korea's National Employment Insurance Roadmap, which extended social security coverage to gig and non-standard workers&#x2014;demonstrate that institutional intervention can redirect the trajectory of technological change. The key question is not whether AI will transform work, but who benefits from that transformation and who bears the costs.</p>`
+  },
+  {
+    num:'07', title:'7. Conclusion',
+    body:`<p>Artificial Intelligence is transforming the global labour market in ways that cannot be reduced to a simple choice between job creation and job loss. The evidence presented in this paper shows that AI can produce displacement, but it can also create new forms of complementarity and productivity growth, depending on the structural environment in which it is deployed.</p>
+    <p>At the same time, the rise of platform labour and algorithmic management is increasing precarity and weakening traditional worker protections across both advanced and emerging economies. The overall impact of AI therefore depends critically on whether institutions, governments, and firms choose human-centred or substitution-driven pathways.</p>
+    <p>Three findings stand out from the analysis. First, AI exposure does not equal AI vulnerability&#x2014;advanced economies are simultaneously the most exposed and the most resilient, while low-income countries face the least exposure but the most severe structural constraints on adaptation. Second, platform work is reproducing historical patterns of labour exploitation in a digital form, transferring risk from capital to workers while avoiding regulatory accountability. Third, the curriculum lag between educational institutions and the labour market is systematically reducing the adaptive capacity of the workforce.</p>
+    <p>In the end, AI is not an unavoidable economic destiny. Its effects on labour are shaped by deliberate policy decisions, educational preparedness, and corporate strategy. A fairer future of work will require stronger regulation, updated curricula, and a commitment to inclusive innovation that distributes the benefits of technological progress broadly rather than concentrating them among those already advantaged.</p>`
+  },
+  {
+    num:'08', title:'8. Recommendations',
+    body:`<h3>8.1 Short-Term Actions (1&#x2013;3 Years)</h3>
+    <p><strong>Educational Institutions:</strong></p>
+    <ul>
+      <li>Deprecate legacy, syntax-only programming structures and introduce AI literacy, prompt-based workflows, and algorithmic ethics as core modules.</li>
+      <li>Establish 6-to-12-month modular micro-credentials in data pipeline management and sustainability informatics to bridge the immediate academic-industry gap.</li>
+    </ul>
+    <p><strong>Governments and Lawmakers:</strong></p>
+    <ul>
+      <li>Initiate diagnostic legal audits of existing labour codes to eliminate regulatory ambiguities currently exploited by digital gig platforms.</li>
+      <li>Introduce mandatory algorithmic transparency clauses requiring platforms to disclose piece-rate wage calculation methods to independent labour boards.</li>
+    </ul>
+    <p><strong>Corporations:</strong></p>
+    <ul>
+      <li>Implement internal AI-Labour Impact Assessments prior to deploying automation systems, explicitly mapping displacement risks and identifying transition pathways for affected workers.</li>
+    </ul>
+    <p><strong>Measurable Indicators:</strong></p>
+    <ul>
+      <li>Percentage of higher education institutions that have updated curricula with AI-complementary credits within 18 months.</li>
+      <li>Number of gig platforms undergoing independent algorithmic transparency audits in the first policy cycle.</li>
+    </ul>
+    <h3>8.2 Medium-Term Actions (3&#x2013;7 Years)</h3>
+    <p><strong>Educational Institutions:</strong></p>
+    <ul>
+      <li>Construct institutionalized public-private apprenticeship frameworks that dynamically adjust curricula based on real-time private-sector data, keeping the curriculum lag index below 12 months.</li>
+    </ul>
+    <p><strong>Governments and Lawmakers:</strong></p>
+    <ul>
+      <li>Design portable benefits architectures for non-standard and freelance workers&#x2014;modelled on the Republic of Korea's National Employment Insurance Roadmap&#x2014;legally decoupling social protection from traditional corporate employment contracts.</li>
+    </ul>
+    <p><strong>Corporations:</strong></p>
+    <ul>
+      <li>Redirect research and development investment from purely substitutive automation toward human-centric computing interfaces that enhance worker output rather than replace workers entirely.</li>
+    </ul>
+    <p><strong>Measurable Indicators:</strong></p>
+    <ul>
+      <li>Registration rates of gig workers covered under state-backed portable social security benefits.</li>
+      <li>Net corporate capital expenditure on human-AI complementary design versus absolute worker-substitution applications.</li>
+    </ul>
+    <h3>8.3 Long-Term Actions (7&#x2013;15 Years)</h3>
+    <p><strong>Governments and International Bodies:</strong></p>
+    <ul>
+      <li>Deploy comprehensive capital allocations toward national digital infrastructure networks, particularly in emerging and low-income countries, to bridge the developmental readiness gap identified in the findings.</li>
+      <li>Mandate active labour market policies (ALMPs) guaranteeing state-funded re-skilling programs for workers displaced by structural economic transformations driven by AI adoption.</li>
+      <li>Support the development of sovereign open-source AI infrastructure in emerging markets to reduce technological dependence on advanced-economy monopolies and build domestic adaptive capacity.</li>
+    </ul>
+    <p><strong>Measurable Indicators:</strong></p>
+    <ul>
+      <li>Gini coefficient stability and compression metrics across emerging markets during accelerated AI integration phases.</li>
+      <li>Measurable reduction in the digital infrastructure gap between low-income countries and advanced technological economies, benchmarked every three years.</li>
+    </ul>`
+  },
+  {
+    num:'09', title:'9. References',
+    body:`<div class="ref-entry">Acemoglu, D., &amp; Johnson, S. (2024). Learning from Ricardo and Thompson: Machinery and Labor in the Early Industrial Revolution, and in the Age of AI. <em>NBER Working Paper No. 32416.</em> National Bureau of Economic Research.</div>
+    <div class="ref-entry">Cazzaniga, M., Jaumotte, F., Li, L., Melina, G., Panton, A. J., Pizzinelli, C., Rockall, E. J., &amp; Tavares, M. M. (2024). Gen-AI: Artificial Intelligence and the Future of Work. <em>IMF Staff Discussion Note No. SDN/2024/001.</em> International Monetary Fund.</div>
+    <div class="ref-entry">International Labour Organization. (2024). <em>World Employment and Social Outlook: Trends 2024.</em> International Labour Office, Geneva.</div>`
+  }
+];
+
+let cur = 0;
+function openModal(idx){ cur=idx; render(); document.getElementById('modalOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function render(){
+  const s=sections[cur];
+  document.getElementById('modalSectionLabel').textContent='Section '+s.num;
+  document.getElementById('modalTitle').textContent=s.title;
+  document.getElementById('modalBody').innerHTML=s.body;
+  document.getElementById('prevBtn').disabled=(cur===0);
+  document.getElementById('nextBtn').disabled=(cur===sections.length-1);
+  document.getElementById('navCounter').textContent=(cur+1)+' / '+sections.length;
+  document.getElementById('modalBody').scrollTop=0;
+}
+function navigate(d){ const n=cur+d; if(n<0||n>=sections.length)return; cur=n; render(); }
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('modalOverlay').addEventListener('click',e=>{ if(e.target===document.getElementById('modalOverlay'))closeModal(); });
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('modalOverlay').classList.contains('open'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')navigate(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')navigate(-1);
+  if(e.key==='Escape')closeModal();
+});
+</script>
+</body>
+</html>
